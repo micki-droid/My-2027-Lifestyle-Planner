@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>My 2027 Life Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--line:#393939;--text:#f5f5f5;--muted:#aaa;--accent:#d5d5d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#101010ed;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:24px;letter-spacing:.12em;margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;position:sticky;top:76px;background:#101010;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 13px}
+nav button.active{background:#eee;color:#111}
+main{max-width:760px;margin:auto;padding:8px 14px 40px}
+section{display:none}section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.hero{background:linear-gradient(135deg,#292929,#151515);padding:22px}
+h2{font-size:20px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 10px}
+p,.muted,small{color:var(--muted)}.muted{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel2);border-radius:12px;padding:13px}.stat b{display:block;font-size:23px;margin:5px 0}
+label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}
+input,textarea,select{width:100%;background:#111;border:1px solid #444;color:var(--text);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+button,.btn{cursor:pointer;border:1px solid #555;background:#eee;color:#111;border-radius:10px;padding:10px 13px;font-weight:600}
+button.secondary{background:#252525;color:#eee;border-color:#555}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress{height:8px;background:#383838;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:#ddd}
+.check{display:flex;align-items:flex-start;gap:10px;margin:12px 0;color:#eee}.check input{width:auto;margin-top:3px;accent-color:#ddd}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer{text-align:center;color:#777;font-size:11px;padding:25px}
+@media(min-width:650px){nav{justify-content:center}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<header><h1>MY 2027</h1><p>PERSONAL LIFE DASHBOARD · BUILD THE LIFE YOU WANT</p></header>
+<nav id="nav">
+<button class="active" data-tab="home">Overview</button><button data-tab="business">Business</button><button data-tab="money">Money</button><button data-tab="health">Health</button><button data-tab="growth">Growth</button><button data-tab="travel">Travel</button><button data-tab="life">My Life</button><button data-tab="backup">Backup</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="card hero"><small>YOUR 2027 REMINDER</small><h2 id="quote">Small steps every day create big changes over time.</h2><button class="secondary" id="newQuote">New motivation</button></div>
+<div class="grid">
+<div class="stat"><small>HOUSE SAVINGS</small><b id="homeSaved">£6,800</b><small id="homePct">57% of target</small></div>
+<div class="stat"><small>DEBT REMAINING</small><b id="debtTotal">£8,469</b><small>Across three balances</small></div>
+<div class="stat"><small>STUDENTS THIS MONTH</small><b id="studentStat">0</b><small>Target: 1–2</small></div>
+<div class="stat"><small>WORKOUTS THIS WEEK</small><b id="workoutStat">0</b><small>Keep showing up</small></div>
+</div>
+<div class="card"><h3>2027 priorities</h3><p>Launch nail training · Build the salon website · Grow savings · Pay down debt · Improve fitness · Travel and enjoy life.</p></div>
+<div class="card"><h3>This week's three priorities</h3><textarea data-save="weeklyPriorities" placeholder="What matters most this week?"></textarea></div>
+</section>
+<section id="business">
+<div class="card"><h2>Business & career</h2><p class="muted">Nail education, student recruitment and growing your salon income.</p><label>Students trained this month</label><input type="number" min="0" data-save="students" value="0"><h3 style="margin-top:18px">Nail course launch checklist</h3><div id="courseTasks"></div></div>
+<div class="card"><h3>Business website checklist</h3><div id="websiteTasks"></div></div>
+<div class="card"><h3>Income stream ideas</h3><p>Beginner nail courses · Advanced nail art workshops · One-to-one training · Digital nail art guides.</p><label>Business ideas and notes</label><textarea data-save="businessNotes" placeholder="Course ideas, pricing, launch notes..."></textarea></div>
+</section>
+<section id="money">
+<div class="card"><h2>Savings goals</h2>
+<label>House deposit balance (£)</label><input type="number" data-save="house" value="6800">
+<label>House deposit target (£)</label><input type="number" data-save="houseGoal" value="12000">
+<div class="progress"><span id="houseBar" style="width:56.7%"></span></div><p id="houseRemain" class="muted">£5,200 to go</p>
+<label>Project car savings (£)</label><input type="number" data-save="car" value="0">
+<div class="progress"><span id="carBar" style="width:0%"></span></div><p id="carRemain" class="muted">£5,000 to go</p>
+<label>Travel savings (£)</label><input type="number" data-save="travel" value="0">
+<label>Travel savings target (£)</label><input type="number" data-save="travelGoal" value="3000">
+<div class="progress"><span id="travelBar" style="width:0%"></span></div>
+</div>
+<div class="card"><h2>Debt repayment tracker</h2><p class="muted">Enter updated balances after payments. Minimum payments are your current figures; check them with your lenders as they can change.</p>
+<div class="item"><b>Business loan</b><label>Balance (£) · minimum £194/month</label><input type="number" data-save="loan" value="2334"></div>
+<div class="item"><b>Barclaycard</b><label>Balance (£) · minimum £22/month</label><input type="number" data-save="barclay" value="2138"></div>
+<div class="item"><b>Virgin</b><label>Balance (£) · minimum £82/month</label><input type="number" data-save="virgin" value="3997"></div>
+<div class="row"><b>Total debt</b><b id="debtTotal2">£8,469</b></div><p class="muted">Known combined minimum payments: £298/month.</p></div>
+<div class="card"><h3>Monthly money check-in</h3>
+<label>Business income (£)</label><input type="number" data-save="income">
+<label>Business expenses (£)</label><input type="number" data-save="expenses">
+<label>Personal spending (£)</label><input type="number" data-save="spending">
+<label>Savings added this month (£)</label><input type="number" data-save="savedThisMonth">
+<label>Money notes</label><textarea data-save="moneyNotes" placeholder="Unnecessary spending to reduce, bills, plans..."></textarea></div>
+</section>
+<section id="health">
+<div class="card"><h2>Health & fitness</h2><label>Current weight (enter one unit consistently)</label><input data-save="weight" placeholder="e.g. 12 st 4 lb">
+<label>Weekly weight check-in notes</label><textarea data-save="weightNotes" placeholder="Date, weight, how you feel..."></textarea>
+<label>Walking pad steps today</label><input type="number" data-save="steps" value="0">
+<label>Workouts this week</label><input type="number" data-save="workouts" value="0">
+<label>Water glasses today</label><input type="number" min="0" max="20" data-save="water" value="0">
+</div>
+<div class="card"><h3>Fitness plan</h3><p>Couch to 5K · Walking pad · A few simple home weight sessions each week.</p><label>Couch to 5K week / session</label><input data-save="c25k" placeholder="e.g. Week 1, Run 1">
+<label>Home weights completed</label><textarea data-save="weightsNotes" placeholder="Exercises, sets and reps..."></textarea></div>
+<div class="card"><h3>Weekly meal planner</h3><div id="mealPlan"></div></div>
+</section>
+<section id="growth">
+<div class="card"><h2>Confidence & personal growth</h2><h3>Confidence challenges</h3><div id="confidenceTasks"></div><label>Personal reflections</label><textarea data-save="growthNotes" placeholder="Wins, lessons, things to practise..."></textarea></div>
+</section>
+<section id="travel">
+<div class="card"><h2>Travel bucket list</h2><p>Car shows abroad, European trips and a possible return to America.</p><label>Destinations, events and estimated costs</label><textarea data-save="travelNotes" placeholder="Destination · event · estimated cost · dates · booking notes"></textarea><label>Travel savings goal (£)</label><input type="number" data-save="travelGoal" value="3000"></div>
+</section>
+<section id="life">
+<div class="card"><h2>2027 vision board</h2><label>Your vision and reasons</label><textarea data-save="vision">Launch my nail training course
+Build my business website
+Buy our house
+Respray my project car
+Visit America
+Become fitter and more confident</textarea></div>
+<div class="card"><h3>Books, films, crafts and things to try</h3><textarea data-save="bucketList" placeholder="Add ideas here..."></textarea></div>
+<div class="card"><h3>Birthdays & special occasions</h3><textarea data-save="birthdays" placeholder="Name · date · reminder"></textarea></div>
+<div class="card"><h3>Sunday evening weekly reset</h3><div id="resetTasks"></div><label>Next week's notes</label><textarea data-save="resetNotes" placeholder="Wins, priorities, meal prep, appointments and downtime..."></textarea><button class="secondary" id="resetWeek">Reset checklist for a new week</button></div>
+</section>
+<section id="backup">
+<div class="card"><h2>Saving & backup</h2><p>Changes save automatically in this browser on this device. Export a backup regularly and keep it somewhere private.</p><div class="actions"><button id="export">Download backup file</button><button class="secondary" id="copyBackup">Copy backup text</button></div><label>Restore from a previous backup</label><input type="file" id="importFile" accept="application/json"><p class="muted">Restoring replaces the current dashboard data. Export your current data first if you want to keep it.</p><p id="backupStatus" class="muted"></p></div>
+<div class="card"><h3>Privacy note</h3><p>Your entries are stored in this browser's local storage. They are not synced between devices and can be lost if browser data is cleared. This first version does not connect to your bank or store passwords. Use a device passcode and keep backups private.</p></div>
+</section>
+<footer>MY 2027 LIFE DASHBOARD · YOUR PRIVATE PERSONAL PLANNER</footer>
+</main>
+<script>
+const defaults={house:"6800",houseGoal:"12000",car:"0",travel:"0",travelGoal:"3000",loan:"2334",barclay:"2138",virgin:"3997",students:"0",workouts:"0",water:"0",steps:"0",weeklyPriorities:"",vision:"Launch my nail training course\\nBuild my business website\\nBuy our house\\nRespray my project car\\nVisit America\\nBecome fitter and more confident"};
+let data={...defaults};try{data={...data,...JSON.parse(localStorage.getItem("my2027data")||"{}")}}catch(e){}
+const $=s=>document.querySelector(s), money=n=>"£"+Number(n||0).toLocaleString("en-GB",{maximumFractionDigits:2});
+function save(){localStorage.setItem("my2027data",JSON.stringify(data));update()}
+function update(){
+const debt=Number(data.loan||0)+Number(data.barclay||0)+Number(data.virgin||0);
+$("#debtTotal").textContent=$("#debtTotal2").textContent=money(debt);
+$("#homeSaved").textContent=money(data.house);$("#homePct").textContent=(100*Number(data.house||0)/Math.max(1,Number(data.houseGoal||12000))).toFixed(0)+"% of target";
+$("#studentStat").textContent=data.students||0;$("#workoutStat").textContent=data.workouts||0;
+const setbar=(id,v,g)=>$(id).style.width=Math.min(100,Math.max(0,100*Number(v||0)/Math.max(1,Number(g||1))))+"%";
+setbar("#houseBar",data.house,data.houseGoal);setbar("#carBar",data.car,5000);setbar("#travelBar",data.travel,data.travelGoal);
+$("#houseRemain").textContent=money(Math.max(0,Number(data.houseGoal||0)-Number(data.house||0)))+" to go";
+$("#carRemain").textContent=money(Math.max(0,5000-Number(data.car||0)))+" to go";
+}
+document.querySelectorAll("[data-save]").forEach(el=>{let k=el.dataset.save;if(data[k]!==undefined)el.value=data[k];el.addEventListener("input",()=>{data[k]=el.value;save()})});
+function checks(id,key,items){let wrap=$(id);wrap.innerHTML="";let arr=data[key]||[];items.forEach((t,i)=>{let lab=document.createElement("label");lab.className="check";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!arr[i];cb.onchange=()=>{arr[i]=cb.checked;data[key]=arr;save()};lab.append(cb,document.createTextNode(t));wrap.append(lab)})}
+checks("#courseTasks","courseChecks",["Research and structure course content","Write modules and lesson plans","Create nail art training materials","Set pricing and student packages","Prepare launch marketing and photographs","Launch and recruit first students"]);
+checks("#websiteTasks","websiteChecks",["Choose website platform and domain","Write salon and service information","Create training course page","Add enquiry and booking functionality","Publish website"]);
+checks("#confidenceTasks","confidenceChecks",["Practise speaking clearly for five minutes","Start a conversation with someone new","Explain a nail technique confidently","Record myself speaking and listen back","Try something outside my comfort zone","Practise presenting a lesson"]);
+checks("#resetTasks","resetChecks",["Review last week's wins","Check business income and spending","Update savings and debt balances","Plan next week's priorities","Schedule fitness and meals","Make time for crafts and relaxation"]);
+const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];$("#mealPlan").innerHTML=days.map(d=>`<label>${d}</label><input data-meal="${d}" placeholder="Plan meals for ${d}">`).join("");
+document.querySelectorAll("[data-meal]").forEach(el=>{el.value=(data.meals||{})[el.dataset.meal]||"";el.oninput=()=>{data.meals=data.meals||{};data.meals[el.dataset.meal]=el.value;save()}});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,main section").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("#"+b.dataset.tab).classList.add("active");window.scrollTo(0,0)});
+const quotes=["Small steps every day create big changes over time.","You don't need to be perfect. You need to keep showing up.","Build a life you don't constantly need a holiday from.","Consistency is more powerful than motivation.","Make room for the things that make you feel alive."];
+$("#newQuote").onclick=()=>$("#quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];
+$("#resetWeek").onclick=()=>{data.resetChecks=[];save();checks("#resetTasks","resetChecks",["Review last week's wins","Check business income and spending","Update savings and debt balances","Plan next week's priorities","Schedule fitness and meals","Make time for crafts and relaxation"])};
+function exportData(){return JSON.stringify({app:"My 2027 Life Dashboard",version:1,exportedAt:new Date().toISOString(),data},null,2)}
+$("#export").onclick=()=>{let blob=new Blob([exportData()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-2027-dashboard-backup.json";a.click();URL.revokeObjectURL(a.href);$("#backupStatus").textContent="Backup downloaded."};
+$("#copyBackup").onclick=async()=>{try{await navigator.clipboard.writeText(exportData());$("#backupStatus").textContent="Backup copied."}catch(e){$("#backupStatus").textContent="Copy unavailable here. Use Download backup file."}};
+$("#importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());data=obj.data||obj;save();location.reload()}catch(err){$("#backupStatus").textContent="That backup file could not be read."}};
+update();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body></html>
